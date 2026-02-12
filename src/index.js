@@ -12,7 +12,12 @@ app.get('/user', async (req,res)=>{
 })
 
 app.get('/user/:id', async (req,res)=>{
-    const result = await User.findByID()
+    const result = await User.findById(req.params.id)
+    res.status(200).json(result)
+})
+
+app.post('/user', (req, res)=>{
+    
 })
 
 
