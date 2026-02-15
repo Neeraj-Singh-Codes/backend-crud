@@ -1,24 +1,15 @@
-const express = require('express')
-const connectDB=require('../db/connect')
-const User = require('../db/schema')
-const app = express()
+const express = require("express");
+const User = require("../db/schema");
+const {getUser, getUserbyId, addUser, updateUser, deleteUser} = require('../routes/getUser')
+const app = express();
 
-app.use(express.json())
-
-connectDB()
-app.get('/user', async (req,res)=>{
-    const result = await User.find()
-    res.status(200).json(result)
-})
-
-app.get('/user/:id', async (req,res)=>{
-    const result = await User.findById(req.params.id)
-    res.status(200).json(result)
-})
-
-app.post('/user', (req, res)=>{
-    
-})
+app.use(express.json());
 
 
-module.exports=app
+app.get("/user", getUser );
+app.get("/user/:id", getUserbyId );
+app.post("/user", addUser);
+app.put("/user/:id",updateUser);
+app.delete("/user/:id", deleteUser );
+
+module.exports = app;
